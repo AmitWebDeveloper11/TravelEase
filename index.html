@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Book Your Dream Vacation</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header Navigation -->
+    <header class="bg-[var(--bg-primary)] shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center" role="navigation" aria-label="Main navigation">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-[var(--primary)] rounded-full flex items-center justify-center">
+                    <a href="" style="text-decoration: none;">
+                        <i class="fas fa-plane-departure text-white" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <a href="" style="text-decoration: none;">
+                    <span class="text-2xl font-bold text-[var(--primary)]">TravelEase</span>
+                </a>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium nav-tab active" aria-label="Home">Home</a>
+                <a href="#destinations" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium nav-tab" aria-label="Destinations">Destinations</a>
+                <a href="#deals" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium nav-tab" aria-label="Deals">Deals</a>
+                <a href="#contact" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium nav-tab" aria-label="Contact">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="loginBtn" class="px-4 py-2 text-[var(--primary)] font-medium hidden md:block" aria-label="Login">Login</button>
+                <button id="signupBtn" class="px-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium" aria-label="Sign Up">Sign Up</button>
+                <button id="themeToggle" class="ml-4 text-[var(--text-secondary)]" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden" aria-label="Open mobile menu">
+                    <i class="fas fa-bars text-2xl text-[var(--text-secondary)]"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden">
+            <div class="flex justify-end p-4">
+                <button id="closeMobileMenu" class="text-[var(--text-secondary)]" aria-label="Close mobile menu">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-4 p-4">
+                <a href="#home" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium text-lg nav-tab active" aria-label="Home">Home</a>
+                <a href="#destinations" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium text-lg nav-tab" aria-label="Destinations">Destinations</a>
+                <a href="#deals" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium text-lg nav-tab" aria-label="Deals">Deals</a>
+                <a href="#contact" class="text-[var(--text-secondary)] hover:text-[var(--primary)] font-medium text-lg nav-tab" aria-label="Contact">Contact</a>
+                <button id="mobileLoginBtn" class="px-4 py-2 text-[var(--primary)] font-medium text-lg text-left" aria-label="Login">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Discover Your Next Adventure</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Explore the world with our curated travel experiences. From serene beaches to bustling cities, we have the perfect trip for you.</p>
+            
+            <div class="search-filter p-4 md:p-6 max-w-4xl mx-auto">
+                <form id="searchForm" class="flex flex-col md:flex-row gap-4 mb-4">
+                    <div class="flex-1">
+                        <label for="destination" class="block text-[var(--text-secondary)] mb-2">Destination</label>
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-3 top-3 text-gray-400" aria-hidden="true"></i>
+                            <input type="text" id="destination" placeholder="Where to?" class="pl-10 pr-4 py-2 w-full border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                            <p id="destinationError" class="error-message">Please enter a destination</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <label for="dates" class="block text-[var(--text-secondary)] mb-2">Dates</label>
+                        <div class="relative">
+                            <i class="fas fa-calendar absolute left-3 top-3 text-gray-400" aria-hidden="true"></i>
+                            <input type="date" id="dates" class="pl-10 pr-4 py-2 w-full border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                            <p id="datesError" class="error-message">Please select a date</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <label for="travelers" class="block text-[var(--text-secondary)] mb-2">Travelers</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-3 text-gray-400" aria-hidden="true"></i>
+                            <select id="travelers" class="pl-10 pr-4 py-2 w-full border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                <option value="1">1 Traveler</option>
+                                <option value="2">2 Travelers</option>
+                                <option value="3">3 Travelers</option>
+                                <option value="4">4+ Travelers</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+                
+                <button id="searchButton" class="w-full py-3 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-semibold animation-pulse relative" aria-label="Search flights">
+                    <span id="searchButtonText"><i class="fas fa-search mr-2"></i>Search Flights</span>
+                    <span id="searchSpinner" class="spinner"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16 bg-[var(--bg-primary)]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-4">Featured Destinations</h2>
+                <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Explore our most popular destinations curated by travel experts</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Destination 1 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://media.gettyimages.com/id/1460580163/video/eiffel-tower-in-tree-paris-spring-sun.jpg?s=640x640&k=20&c=hjzWnBkggT6mWtGmn7qEbiLeVnZ2II47azTUGlalD5c=')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Paris, France</h3>
+                            <p class="text-sm">Starting from $599</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$599</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Paris, France" data-price="599" aria-label="Book trip to Paris, France">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 2 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://images.unsplash.com/photo-1523374228107-6e44bd2b524e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bmV3JTIweW9yayUyMGNpdHklMjB3YWxscGFwZXJ8ZW58MHx8MHx8fDA%3D')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">New York, USA</h3>
+                            <p class="text-sm">Starting from $499</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$499</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="New York, USA" data-price="499" aria-label="Book trip to New York, USA">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 3 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1661914240950-b0124f20a5c1?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9reW98ZW58MHx8MHx8fDA%3D')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Tokyo, Japan</h3>
+                            <p class="text-sm">Starting from $899</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$899</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Tokyo, Japan" data-price="899" aria-label="Book trip to Tokyo, Japan">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 4 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://media.istockphoto.com/id/1145450965/photo/santorini-island-greece.jpg?s=612x612&w=0&k=20&c=AY_kxRrkTjbDLhqpotxgW8CZp4ovEIM1tRdTrvXKcAM=')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Santorini, Greece</h3>
+                            <p class="text-sm">Starting from $799</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$799</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Santorini, Greece" data-price="799" aria-label="Book trip to Santorini, Greece">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 5 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://wallpapercave.com/wp/wp7231656.jpg')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">India</h3>
+                            <p class="text-sm">Starting from $450</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$450</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="India" data-price="450" aria-label="Book trip to India">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 6 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://w0.peakpx.com/wallpaper/851/449/HD-wallpaper-italy-city-landscape-river-town.jpg')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Italy</h3>
+                            <p class="text-sm">Starting from $499</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$499</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Italy" data-price="499" aria-label="Book trip to Italy">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 7 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://images.pexels.com/photos/831056/pexels-photo-831056.jpeg?cs=srgb&dl=pexels-rudy-kirchner-278171-831056.jpg&fm=jpg')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Iceland</h3>
+                            <p class="text-sm">Starting from $888</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$888</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Iceland" data-price="888" aria-label="Book trip to Iceland">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Destination 8 -->
+                <div class="card group cursor-pointer">
+                    <div class="destination-card" style="background-image: url('https://wallpapers.com/images/hd/lion-and-lioness-africa-4k-li1puufh8xzvnrvq.jpg')" loading="lazy">
+                        <div class="destination-overlay">
+                            <h3 class="text-xl font-bold">Africa</h3>
+                            <p class="text-sm">Starting from $599</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[var(--primary)] font-semibold">$599</span>
+                            <span class="text-yellow-400">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Africa" data-price="599" aria-label="Book trip to Africa">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="px-6 py-3 bg-[var(--bg-primary)] border border-[var(--primary)] text-[var(--primary)] rounded-lg hover:bg-[var(--bg-secondary)] font-medium" aria-label="View all destinations">View All Destinations</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section id="deals" class="py-16" style="background: #04082f;">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-4">Exclusive Deals</h2>
+                <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Save big on our limited-time offers for your dream vacation</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Deal 1 -->
+                <div class="card group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[var(--text-primary)] mb-2">Paris Getaway</h3>
+                        <p class="text-[var(--text-secondary)] mb-4">5 nights in a 4-star hotel with breakfast included</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[var(--primary)] font-semibold">$499</span>
+                            <span class="text-red-500 line-through">$699</span>
+                        </div>
+                        <button class="w-full py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Paris, France" data-price="499" aria-label="Book Paris Getaway deal">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Deal 2 -->
+                <div class="card group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[var(--text-primary)] mb-2">Tokyo Adventure</h3>
+                        <p class="text-[var(--text-secondary)] mb-4">7-day cultural tour with guided excursions</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[var(--primary)] font-semibold">$799</span>
+                            <span class="text-red-500 line-through">$999</span>
+                        </div>
+                        <button class="w-full py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Tokyo, Japan" data-price="799" aria-label="Book Tokyo Adventure deal">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Deal 3 -->
+                <div class="card group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[var(--text-primary)] mb-2">African Safari</h3>
+                        <p class="text-[var(--text-secondary)] mb-4">4-day safari with all-inclusive meals</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[var(--primary)] font-semibold">$599</span>
+                            <span class="text-red-500 line-through">$799</span>
+                        </div>
+                        <button class="w-full py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-medium book-now-btn" data-destination="Africa" data-price="599" aria-label="Book African Safari deal">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="px-6 py-3 bg-[var(--bg-primary)] border border-[var(--primary)] text-[var(--primary)] rounded-lg hover:bg-[var(--bg-secondary)] font-medium" aria-label="View all deals">View All Deals</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-[var(--bg-primary)]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-4">Contact Us</h2>
+                <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Have questions? Get in touch with our support team</p>
+            </div>
+            
+            <div class="max-w-lg mx-auto bg-[var(--bg-primary)] p-6 rounded-lg shadow-md">
+                <form id="contactForm">
+                    <div class="mb-4">
+                        <label for="contactName" class="block text-[var(--text-secondary)] mb-2">Name</label>
+                        <input type="text" id="contactName" placeholder="Your Name" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                        <p id="contactNameError" class="error-message">Please enter your name</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="contactEmail" class="block text-[var(--text-secondary)] mb-2">Email</label>
+                        <input type="email" id="contactEmail" placeholder="Your Email" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                        <p id="contactEmailError" class="error-message">Please enter a valid email</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="contactMessage" class="block text-[var(--text-secondary)] mb-2">Message</label>
+                        <textarea id="contactMessage" placeholder="Your Message" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)] h-32 resize-none" aria-required="true"></textarea>
+                        <p id="contactMessageError" class="error-message">Please enter your message</p>
+                    </div>
+                    
+                    <button type="button" id="contactSubmit" class="w-full py-3 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-semibold relative" aria-label="Send message">
+                        <span id="contactButtonText">Send Message</span>
+                        <span id="contactSpinner" class="spinner"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-[var(--bg-primary)] rounded-2xl p-4 md:p-6 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto booking-modal" role="dialog" aria-labelledby="bookingModalTitle">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="bookingModalTitle" class="text-2xl font-bold text-[var(--text-primary)]">Book Your Trip</h3>
+                <button id="closeModal" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Close booking modal">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="bookingSteps">
+                <!-- Step 1: Destination -->
+                <div class="booking-step active" id="step1">
+                    <h4 class="text-lg font-semibold mb-4 text-[var(--text-primary)]">Selected Destination</h4>
+                    <div class="bg-[var(--bg-secondary)] p-4 rounded-lg mb-6">
+                        <p class="font-semibold text-[var(--text-primary)]" id="selectedDestination">Paris, France</p>
+                        <p class="text-[var(--primary)] font-bold" id="selectedPrice">$599</p>
+                    </div>
+                    
+                    <form id="bookingForm">
+                        <div class="mb-6">
+                            <label for="checkIn" class="block text-[var(--text-secondary)] mb-2">Travel Dates</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="checkIn" class="text-sm text-[var(--text-secondary)]">Check-in</label>
+                                    <input type="date" id="checkIn" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                    <p id="checkInError" class="error-message">Please select a check-in date</p>
+                                </div>
+                                <div>
+                                    <label for="checkOut" class="text-sm text-[var(--text-secondary)]">Check-out</label>
+                                    <input type="date" id="checkOut" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                    <p id="checkOutError" class="error-message">Please select a check-out date</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="bookingTravelers" class="block text-[var(--text-secondary)] mb-2">Travelers</label>
+                            <select id="bookingTravelers" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                <option value="1">1 Adult</option>
+                                <option value="2">2 Adults</option>
+                                <option value="3">2 Adults, 1 Child</option>
+                                <option value="4">2 Adults, 2 Children</option>
+                                <option value="5">Family (2 Adults, 3 Children)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="button" class="w-full py-3 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-semibold next-step relative" aria-label="Continue to payment">
+                            <span class="button-text">Continue to Payment</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Payment -->
+                <div class="booking-step" id="step2">
+                    <h4 class="text-lg font-semibold mb-4 text-[var(--text-primary)]">Payment Details</h4>
+                    
+                    <form id="paymentForm">
+                        <div class="mb-4">
+                            <label for="cardNumber" class="block text-[var(--text-secondary)] mb-2">Card Number</label>
+                            <div class="relative">
+                                <i class="fas fa-credit-card absolute left-3 top-3 text-gray-400" aria-hidden="true"></i>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" class="w-full pl-10 pr-4 py-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                <p id="cardNumberError" class="error-message">Please enter a valid card number</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="expiryDate" class="block text-[var(--text-secondary)] mb-2">Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                <p id="expiryDateError" class="error-message">Please enter a valid expiry date</p>
+                            </div>
+                            <div>
+                                <label for="cvv" class="block text-[var(--text-secondary)] mb-2">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                                <p id="cvvError" class="error-message">Please enter a valid CVV</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="cardholderName" class="block text-[var(--text-secondary)] mb-2">Cardholder Name</label>
+                            <input type="text" id="cardholderName" placeholder="John Doe" class="w-full p-3 border border-[var(--border)] rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)]" aria-required="true">
+                            <p id="cardholderNameError" class="error-message">Please enter the cardholder's name</p>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button type="button" class="flex-1 py-3 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded-lg hover:bg-gray-300 font-medium prev-step" aria-label="Go back">Back</button>
+                            <button type="button" class="flex-1 py-3 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-semibold next-step relative" aria-label="Confirm payment">
+                                <span class="button-text">Confirm Payment</span>
+                                <span class="spinner hidden"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 3: Confirmation -->
+                <div class="booking-step" id="step3">
+                    <div class="text-center py-6">
+                        <div class="success-checkmark mx-auto mb-6"></div>
+                        <h4 class="text-2xl font-bold text-[var(--secondary)] mb-2">Booking Confirmed!</h4>
+                        <p class="text-[var(--text-secondary)] mb-6">Your trip to <span id="confirmDestination" class="font-semibold">Paris, France</span> has been successfully booked.</p>
+                        
+                        <div class="bg-[var(--bg-secondary)] p-4 rounded-lg mb-6 text-left">
+                            <p class="font-semibold text-[var(--text-primary)]">Booking Reference: <span class="text-[var(--primary)]" id="bookingReference">TE789456123</span></p>
+                            <p class="text-sm text-[var(--text-secondary)]">We've sent a confirmation email with all the details.</p>
+                        </div>
+                        
+                        <button class="w-full py-3 bg-[var(--primary)] text-white rounded-lg hover:bg-blue-700 font-semibold" id="finishBooking" aria-label="Complete booking">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Section -->
+    <section class="py-16 bg-[var(--bg-secondary)] hidden" id="myBookingsSection">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[var(--text-primary)]">My Bookings</h2>
+            
+            <div class="max-w-4xl mx-auto" id="bookingsContainer">
+                <!-- Bookings will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-[var(--primary)] rounded-full flex items-center justify-center">
+                            <a href="" style="text-decoration:none ;">
+                                <i class="fas fa-plane-departure text-white" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <a href="" style="text-decoration: none;">
+                            <span class="text-xl font-bold">TravelEase</span>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">Making travel planning easy and enjoyable for everyone.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="About Us">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Careers">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Blog">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Press">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#contact" class="text-gray-400 hover:text-white" aria-label="Contact Us">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Help Center">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white" aria-label="Terms of Service">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe for travel tips and exclusive deals</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white" aria-label="Email for newsletter">
+                        <button type="submit" class="bg-[var(--primary)] text-white px-4 rounded-r-lg hover:bg-blue-700" aria-label="Subscribe to newsletter">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 TravelEase. All rights reserved.</p>
+                <p>Created by Amit Pandey</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle Logic
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+
+            // Check localStorage or system preference
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
+            } else {
+                html.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>';
+            }
+
+            // Toggle theme on click
+            themeToggle.addEventListener('click', () => {
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    localStorage.theme = 'light';
+                    themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>';
+                } else {
+                    html.classList.add('dark');
+                    localStorage.theme = 'dark';
+                    themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
+                }
+            });
+
+            // Mobile Menu Logic
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target) && mobileMenu.classList.contains('open')) {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Navigation Active State
+            const navLinks = document.querySelectorAll('.nav-tab');
+            function setActiveNav() {
+                const scrollPosition = window.scrollY;
+                const sections = ['home', 'destinations', 'deals', 'contact'];
+                
+                sections.forEach(section => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        const rect = element.getBoundingClientRect();
+                        const offset = window.scrollY + rect.top;
+                        if (scrollPosition >= offset - 100 && scrollPosition < offset + rect.height) {
+                            navLinks.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${section}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', setActiveNav);
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+                    if (mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+
+            // DOM Elements
+            const bookingModal = document.getElementById('bookingModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const bookNowButtons = document.querySelectorAll('.book-now-btn');
+            const bookingSteps = document.querySelectorAll('.booking-step');
+            const nextStepButtons = document.querySelectorAll('.next-step');
+            const prevStepButtons = document.querySelectorAll('.prev-step');
+            const finishBookingBtn = document.getElementById('finishBooking');
+            const selectedDestination = document.getElementById('selectedDestination');
+            const selectedPrice = document.getElementById('selectedPrice');
+            const confirmDestination = document.getElementById('confirmDestination');
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const myBookingsSection = document.getElementById('myBookingsSection');
+            const bookingsContainer = document.getElementById('bookingsContainer');
+            const searchForm = document.getElementById('searchForm');
+            const searchButton = document.getElementById('searchButton');
+            const searchButtonText = document.getElementById('searchButtonText');
+            const searchSpinner = document.getElementById('searchSpinner');
+            const contactForm = document.getElementById('contactForm');
+            const contactSubmit = document.getElementById('contactSubmit');
+            const contactButtonText = document.getElementById('contactButtonText');
+            const contactSpinner = document.getElementById('contactSpinner');
+            const bookingForm = document.getElementById('bookingForm');
+            const paymentForm = document.getElementById('paymentForm');
+            
+            // Current step tracker
+            let currentStep = 1;
+            
+            // Mock bookings data
+            let bookings = JSON.parse(localStorage.getItem('bookings')) || [
+                {
+                    destination: 'Paris, France',
+                    dates: 'June 15 - June 22, 2025',
+                    reference: 'TE789456123',
+                    price: '599.00'
+                },
+                {
+                    destination: 'Santorini, Greece',
+                    dates: 'August 5 - August 12, 2025',
+                    reference: 'TE123456789',
+                    price: '799.00'
+                }
+            ];
+
+            // Function to render bookings
+            function renderBookings() {
+                bookingsContainer.innerHTML = '';
+                if (bookings.length === 0) {
+                    bookingsContainer.innerHTML = '<p class="text-center text-[var(--text-secondary)]">No bookings yet.</p>';
+                    return;
+                }
+                bookings.forEach(booking => {
+                    const bookingElement = document.createElement('div');
+                    bookingElement.className = 'bg-[var(--bg-primary)] rounded-xl shadow-md p-6 mb-6';
+                    bookingElement.innerHTML = `
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                            <div>
+                                <h3 class="text-xl font-semibold text-[var(--text-primary)]">${booking.destination}</h3>
+                                <p class="text-[var(--text-secondary)]">${booking.dates}</p>
+                                <p class="text-sm text-[var(--text-secondary)]">Booking Reference: ${booking.reference}</p>
+                            </div>
+                            <div class="mt-4 md:mt-0">
+                                <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm font-medium">Confirmed</span>
+                                <p class="text-[var(--primary)] font-bold text-right mt-2">$${booking.price}</p>
+                            </div>
+                        </div>
+                    `;
+                    bookingsContainer.appendChild(bookingElement);
+                });
+                myBookingsSection.classList.remove('hidden');
+            }
+
+            // Initial render of bookings
+            renderBookings();
+
+            // Open booking modal when "Book Now" is clicked
+            bookNowButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const destination = this.getAttribute('data-destination');
+                    const price = this.getAttribute('data-price');
+                    
+                    selectedDestination.textContent = destination;
+                    selectedPrice.textContent = `$${price}`;
+                    confirmDestination.textContent = destination;
+                    
+                    bookingModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close modal
+            closeModalBtn.addEventListener('click', function() {
+                bookingModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                resetBookingSteps();
+            });
+            
+            // Close modal if clicked outside
+            bookingModal.addEventListener('click', function(e) {
+                if (e.target === bookingModal) {
+                    bookingModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                    resetBookingSteps();
+                }
+            });
+            
+            // Next step button
+            nextStepButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (currentStep === 1) {
+                        // Validate Step 1
+                        const checkIn = document.getElementById('checkIn').value;
+                        const checkOut = document.getElementById('checkOut').value;
+                        const checkInError = document.getElementById('checkInError');
+                        const checkOutError = document.getElementById('checkOutError');
+                        
+                        let isValid = true;
+                        if (!checkIn) {
+                            checkInError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            checkInError.style.display = 'none';
+                        }
+                        if (!checkOut) {
+                            checkOutError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            checkOutError.style.display = 'none';
+                        }
+                        
+                        if (!isValid) return;
+                    } else if (currentStep === 2) {
+                        // Validate Step 2
+                        const cardNumber = document.getElementById('cardNumber').value;
+                        const expiryDate = document.getElementById('expiryDate').value;
+                        const cvv = document.getElementById('cvv').value;
+                        const cardholderName = document.getElementById('cardholderName').value;
+                        const cardNumberError = document.getElementById('cardNumberError');
+                        const expiryDateError = document.getElementById('expiryDateError');
+                        const cvvError = document.getElementById('cvvError');
+                        const cardholderNameError = document.getElementById('cardholderNameError');
+                        
+                        let isValid = true;
+                        if (!cardNumber || !/^\d{16}$/.test(cardNumber.replace(/\s/g, ''))) {
+                            cardNumberError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            cardNumberError.style.display = 'none';
+                        }
+                        if (!expiryDate || !/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                            expiryDateError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            expiryDateError.style.display = 'none';
+                        }
+                        if (!cvv || !/^\d{3}$/.test(cvv)) {
+                            cvvError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            cvvError.style.display = 'none';
+                        }
+                        if (!cardholderName) {
+                            cardholderNameError.style.display = 'block';
+                            isValid = false;
+                        } else {
+                            cardholderNameError.style.display = 'none';
+                        }
+                        
+                        if (!isValid) return;
+
+                        // Simulate payment processing
+                        const buttonText = button.querySelector('.button-text');
+                        const spinner = button.querySelector('.spinner');
+                        button.disabled = true;
+                        buttonText.classList.add('hidden');
+                        spinner.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            button.disabled = false;
+                            buttonText.classList.remove('hidden');
+                            spinner.classList.add('hidden');
+                            
+                            // Save booking
+                            const newBooking = {
+                                destination: selectedDestination.textContent,
+                                dates: `${document.getElementById('checkIn').value} - ${document.getElementById('checkOut').value}`,
+                                reference: `TE${Math.floor(Math.random() * 1000000000)}`,
+                                price: selectedPrice.textContent.replace('$', '')
+                            };
+                            bookings.push(newBooking);
+                            localStorage.setItem('bookings', JSON.stringify(bookings));
+                            renderBookings();
+                            
+                            // Proceed to next step
+                            document.getElementById(`step${currentStep}`).classList.remove('active');
+                            currentStep++;
+                            document.getElementById(`step${currentStep}`).classList.add('active');
+                            document.getElementById('bookingReference').textContent = newBooking.reference;
+                        }, 1500);
+                        
+                        return;
+                    }
+                    
+                    document.getElementById(`step${currentStep}`).classList.remove('active');
+                    currentStep++;
+                    document.getElementById(`step${currentStep}`).classList.add('active');
+                });
+            });
+            
+            // Previous step button
+            prevStepButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (currentStep > 1) {
+                        document.getElementById(`step${currentStep}`).classList.remove('active');
+                        currentStep--;
+                        document.getElementById(`step${currentStep}`).classList.add('active');
+                    }
+                });
+            });
+            
+            // Finish booking
+            finishBookingBtn.addEventListener('click', function() {
+                bookingModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                resetBookingSteps();
+                
+                // Show success notification
+                showNotification('Your booking has been confirmed! Check your email for details.');
+            });
+            
+            // Reset booking steps to initial state
+            function resetBookingSteps() {
+                currentStep = 1;
+                bookingSteps.forEach(step => step.classList.remove('active'));
+                document.getElementById('step1').classList.add('active');
+                bookingForm.reset();
+                paymentForm.reset();
+                document.querySelectorAll('.error-message').forEach(error => error.style.display = 'none');
+            }
+            
+            // Show notification function
+            function showNotification(message, isError = false) {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 ${isError ? 'bg-red-500' : 'bg-green-500'} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'} mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            // Search functionality
+            searchButton.addEventListener('click', function() {
+                const destination = document.getElementById('destination').value.trim();
+                const dates = document.getElementById('dates').value;
+                const destinationError = document.getElementById('destinationError');
+                const datesError = document.getElementById('datesError');
+                
+                let isValid = true;
+                if (!destination) {
+                    destinationError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    destinationError.style.display = 'none';
+                }
+                if (!dates) {
+                    datesError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    datesError.style.display = 'none';
+                }
+                
+                if (!isValid) return;
+                
+                searchButton.disabled = true;
+                searchButtonText.classList.add('hidden');
+                searchSpinner.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    showNotification(`Searching for trips to ${destination}`);
+                    searchButton.disabled = false;
+                    searchButtonText.classList.remove('hidden');
+                    searchSpinner.classList.add('hidden');
+                    searchForm.reset();
+                }, 1500);
+            });
+
+            // Contact form submission
+            contactSubmit.addEventListener('click', function() {
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
+                const nameError = document.getElementById('contactNameError');
+                const emailError = document.getElementById('contactEmailError');
+                const messageError = document.getElementById('contactMessageError');
+                
+                let isValid = true;
+                if (!name) {
+                    nameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    nameError.style.display = 'none';
+                }
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    emailError.style.display = 'none';
+                }
+                if (!message) {
+                    messageError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    messageError.style.display = 'none';
+                }
+                
+                if (!isValid) return;
+                
+                contactSubmit.disabled = true;
+                contactButtonText.classList.add('hidden');
+                contactSpinner.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    showNotification('Your message has been sent successfully!');
+                    contactSubmit.disabled = false;
+                    contactButtonText.classList.remove('hidden');
+                    contactSpinner.classList.add('hidden');
+                    contact滴
+
+                    contactForm.reset();
+                }, 1500);
+            });
+
+            // Login/Signup buttons
+            loginBtn.addEventListener('click', function() {
+                showNotification('Login feature would open here');
+            });
+            
+            mobileLoginBtn.addEventListener('click', function() {
+                showNotification('Login feature would open here');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            signupBtn.addEventListener('click', function() {
+                showNotification('Signup feature would open here');
+                myBookingsSection.classList.remove('hidden');
+            });
+
+            // Keyboard navigation
+            document.querySelectorAll('button, a, input, select, textarea').forEach(element => {
+                element.addEventListener('focus', function() {
+                    this.classList.add('outline', 'outline-2', 'outline-[var(--primary)]');
+                });
+                element.addEventListener('blur', function() {
+                    this.classList.remove('outline', 'outline-2', 'outline-[var(--primary)]');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
